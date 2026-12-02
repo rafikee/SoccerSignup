@@ -49,9 +49,9 @@ skip check 2 until origin is changed the same way.
 | Data | bind mount `/opt/coolify/soccer-signup/data` → `/app/data` |
 | Server | `baradapi` (Pi 5) |
 
-The old source-build app `q1dwpz3ou2k02ze8pamcu023` (named `soccer-signup`) is stopped and
-kept for rollback. If a container named with that UUID is ever running, something
-re-triggered the old app, and it will be fighting this one for host port 5000.
+The old source-build app `q1dwpz3ou2k02ze8pamcu023` was deleted on 2026-12-01, along with
+its 864 MB image on the Pi and the Coolify push webhook on this repo. GitHub Actions is the
+only thing that deploys this app.
 
 ## Production data
 
@@ -67,10 +67,10 @@ curl -s https://soccer.barada.dev/api/weeks | jq length      # 47 on 2026-12-01
 `server/db.ts` runs `CREATE TABLE IF NOT EXISTS` at startup, so a fresh empty data
 directory comes up working. Against the existing database it changes nothing.
 
-**The Pi's nightly restic job does not cover `/opt/coolify`.** A copy taken right before
-the migration is in `data/data-prod-backup-20261201-pre-ghcr.tgz` in this checkout
-(gitignored, and inside the Mac mini's own nightly backup), with a second copy next to the
-live directory on the Pi.
+**Backed up nightly since 2026-12-01.** `/opt/coolify/soccer-signup` was added to the Pi's
+restic path list that day; before that this database had no backup at all. A copy taken
+right before the migration is also in `data/data-prod-backup-20261201-pre-ghcr.tgz` in this
+checkout (gitignored), with a second copy next to the live directory on the Pi.
 
 ## When a deploy doesn't take
 
